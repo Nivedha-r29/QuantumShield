@@ -1,0 +1,19 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local SQLite Database
+*.db
+*.sqlite3

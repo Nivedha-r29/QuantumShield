@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 11 18 32;
+  --color-card: 17 24 39;
+  --color-overlay-start: rgba(11, 18, 32, 0.8);
+  --color-overlay-end: rgba(11, 18, 32, 0.88);
+}
+
+.light {
+  --color-bg: 248 250 252;
+  --color-card: 255 255 255;
+  --color-overlay-start: rgba(248, 250, 252, 0.82);
+  --color-overlay-end: rgba(248, 250, 252, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: rgb(var(--color-bg));
+  background-image: linear-gradient(var(--color-overlay-start), var(--color-overlay-end)), url('/cyber_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #F8FAFC;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1220;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+
+  .glass-card {
+    @apply glass rounded-xl shadow-lg;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-sky-400 to-emerald-400;
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   LIGHT THEME OVERRIDES
+   ========================================== */
+
+.light body {
+  color: #0F172A;
+}
+
+.light h1,
+.light h2,
+.light h3,
+.light h4,
+.light .text-white {
+  color: #0F172A !important;
+}
+
+.light .text-slate-200 {
+  color: #1E293B !important;
+}
+
+.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+.light .text-slate-500 {
+  color: #64748B !important;
+}
+
+.light .glass {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.01) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+.light .bg-white\/\[0\.02\] {
+  background-color: rgba(15, 23, 42, 0.015) !important;
+}
+
+.light .bg-white\/\[0\.03\] {
+  background-color: rgba(15, 23, 42, 0.02) !important;
+}
+
+.light .border-white\/5,
+.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .hover\:bg-white\/5:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+.light input,
+.light select {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+  color: #0F172A !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.light input:focus,
+.light select:focus {
+  border-color: #2563EB !important;
+}
+
+.light .grid-bg {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px) !important;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.light aside {
+  background-color: rgba(248, 250, 252, 0.4) !important;
+  border-right-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light header {
+  background-color: rgba(248, 250, 252, 0.4) !important;
+  border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .recharts-cartesian-grid-line {
+  stroke: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light .recharts-text {
+  fill: #475569 !important;
+}
+
+.light .recharts-legend-item-text {
+  color: #475569 !important;
+}
+
+.light .recharts-default-tooltip {
+  background-color: #F8FAFC !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+
